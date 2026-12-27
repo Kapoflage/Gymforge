@@ -1,0 +1,15 @@
+name: Supabase wach halten
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datenbank anpingen
+        run: |
+          curl -fsS "https://kveivxgkbmczjoyvpmoa.supabase.co/rest/v1/profiles?select=user_id&limit=1" \
+            -H "apikey: sb_publishable_QQfY1gqQh1XSNYINI52uOw_yKkGCiNb" \
+            -H "Authorization: Bearer sb_publishable_QQfY1gqQh1XSNYINI52uOw_yKkGCiNb"
+          echo "ok"
