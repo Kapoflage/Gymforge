@@ -9,7 +9,10 @@ jobs:
     steps:
       - name: Datenbank anpingen
         run: |
-          curl -fsS "https://kveivxgkbmczjoyvpmoa.supabase.co/rest/v1/profiles?select=user_id&limit=1" \
-            -H "apikey: sb_publishable_QQfY1gqQh1XSNYINI52uOw_yKkGCiNb" \
-            -H "Authorization: Bearer sb_publishable_QQfY1gqQh1XSNYINI52uOw_yKkGCiNb"
-          echo "ok"
+          URL="https://kveivxgkbmczjoyvpmoa.supabase.co"
+          KEY="sb_publishable_QQfY1gqQh1XSNYINI52uOw_yKkGCiNb"
+          A=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/profiles?select=user_id&limit=1" -H "apikey: $KEY")
+          B=$(curl -s -o /dev/null -w "%{http_code}" "$URL/auth/v1/health" -H "apikey: $KEY")
+          echo "Datenbank: $A, Anmeldung: $B"
+          # Jede Antwort unter 500 zeigt: das Projekt ist wach (auch 401/403).
+          if [ "$A" = "000" ] || [ "$A" -ge 500 ]; then echo "Projekt scheint pausiert oder offline"; exit 1; fi
