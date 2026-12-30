@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true
       - name: Bauen
         working-directory: gymforge
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+        run: flutter build web --release --base-href "/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: gymforge/build/web
